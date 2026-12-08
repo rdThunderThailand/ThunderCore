@@ -36,7 +36,7 @@ export default function AuthShell({
                 {/* Header row: Logo Left, Create Account Right */}
                 <div className="flex items-center justify-between w-full mb-8 lg:mb-0 lg:absolute lg:top-8 lg:left-8 lg:right-8 lg:w-auto">
                     <div className="flex items-center gap-2">
-                        <img src="/cityzen-logo.png" alt={brandName} className="w-5 h-5 object-contain" />
+                        <img src="/logo.png" alt={brandName} className="w-5 h-5 object-contain" />
                         <span className="text-lg font-bold tracking-tight text-slate-900 uppercase">{brandName}</span>
                     </div>
 
@@ -54,7 +54,7 @@ export default function AuthShell({
                         {/* Header */}
                         <div className="flex flex-col items-center gap-6 mb-8">
                             <div className="w-12 h-12 bg-[#0F172A] rounded-xl flex items-center justify-center shadow-lg transform rotate-3">
-                                <img src="/cityzen-logo.png" alt={brandName} className="w-8 h-8 object-contain" />
+                                <img src="/logo.png" alt={brandName} className="w-8 h-8 object-contain" />
                             </div>
                             <div className="text-center space-y-2">
                                 <h1 className="text-2xl font-bold text-slate-900">{title}</h1>
@@ -92,7 +92,7 @@ export default function AuthShell({
 
                 <div className="relative z-20">
                     <div className="flex items-center gap-3 mb-4 bg-white/20 p-4 rounded-2xl backdrop-blur-sm w-fit">
-                        <img src="/cityzen-logo.png" alt="CityZen" className="w-8 h-8 object-contain" />
+                        <img src="/logo.png" alt="CityZen" className="w-8 h-8 object-contain" />
                         <span className="text-3xl font-bold tracking-tight text-white uppercase">CITYZEN</span>
                     </div>
                     <p className="text-slate-400 text-lg font-medium max-w-md leading-relaxed">
