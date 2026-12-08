@@ -1,7 +1,6 @@
 'use client'
 
 import { AlertCircle, Loader2 } from 'lucide-react'
-import Link from "next/link"
 import { useActionState, useState } from "react"
 import { login } from "@/features/auth/actions"
 import AuthShell from "@/features/auth/components/AuthShell"
@@ -51,7 +50,7 @@ export default function LoginClient() {
                         </div>
                         <span className="text-slate-600 text-sm font-medium">Remember</span>
                     </label>
-                    <Link href="/forget-password" className="text-[#1677ff] text-xs font-semibold hover:underline">Forgot password?</Link>
+                    <span className="text-slate-500 text-xs">Forgot password? Contact your administrator.</span>
                 </div>
 
                 <button
