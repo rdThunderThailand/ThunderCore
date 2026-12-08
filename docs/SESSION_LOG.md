@@ -11,6 +11,33 @@ decisions were made). This file is the *history*; those are the *rules*.
 
 ---
 
+## 2026-12-08 — Login: "Forgot password?" link no longer 404s
+
+**Branch:** `fix/forgot-password-link`
+
+**Goal:** the "Forgot password?" link on `/login` pointed at `/forget-password`, which has no route (404).
+
+**Done + verified:**
+- Investigated Thunder Core (`develop` + `main`): there is **no self-service request-reset endpoint**
+  under `/api/core/v1`. It only has `POST /auth/set-password` (completion step, needs a Supabase
+  recovery `access_token`), `PATCH /me/password` (logged-in) and the admin-side
+  `POST /tenants/:id/members/:memberId/resend-invite`. Core's own `/forget-password` UI page calls
+  Supabase directly, so it is not something this frontend can use.
+- `LoginClient.tsx`: link replaced with plain text "Forgot password? Contact your administrator."
+  (an admin can resend a set-password email via resend-invite).
+- `src/lib/auth.ts`: `requestPasswordReset(email)` seam — `noEndpoint(...)`, no-op under dev-bypass.
+- `docs/api-checklist.md`: added `POST /auth/forgot-password` (BE/FE/E2E all ⬜).
+- `eslint` on touched files: only the 6 pre-existing `<a href="/terms|/privacy">` errors (same on
+  `origin/dev`); `pnpm build` exit 0 (placeholder env); `pnpm dev` + curl `/login` → 200, no
+  `/forget-password` href, note text present.
+
+**Not done / next up:**
+- Core needs `POST /auth/forgot-password`. When it lands: swap `requestPasswordReset`'s body, build a
+  forgot-password page (AuthShell, neutral "if the email exists we sent a link" message) and point the
+  login link at it. A reset-landing page that calls `POST /auth/set-password` is also needed.
+
+---
+
 ## 2026-11-09 — Parent / child tenants (super admin)
 
 **Branch:** `feat/tenant-parent` · **Pairs with:** Thunder_Core `feat/tenant-parent` (parent_tenant_id on POST/PATCH /tenants)

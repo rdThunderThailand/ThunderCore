@@ -23,6 +23,7 @@
 | `GET /me` | ข้อมูลผู้ใช้ที่ล็อกอินอยู่ | ✅ | ✅ | ✅ |
 | `GET /me/memberships` | รายการ tenant ที่ผู้ใช้สังกัด | ✅ | ✅ | ✅ |
 | `POST /auth/refresh` | ต่ออายุ session ด้วย refresh token | ✅ | ⬜ | ⬜ |
+| `POST /auth/forgot-password` | ขอลิงก์ reset password ทาง email (app-key เท่านั้น, ตอบเหมือนกันไม่ว่า email มีจริงหรือไม่) — seam `requestPasswordReset()` ใน `src/lib/auth.ts`; ระหว่างนี้หน้า login แสดง "Contact your administrator" แทนลิงก์ | ⬜ | ⬜ | ⬜ |
 
 **FE ที่ค้าง:** `refreshSession()` ใน `src/lib/thunder-core.ts` + response interceptor — เป็นงานของทีม middleware
 ดู [GUIDE_MIDDLEWARE_RBAC_API.md](GUIDE_MIDDLEWARE_RBAC_API.md) หัวข้อ 1.3
